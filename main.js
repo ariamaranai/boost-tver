@@ -67,10 +67,11 @@
   o.defineProperties(HTMLScriptElement.prototype, {
     src: {
       set (a) {
-        return a == "/doubleserve.js?adname=x" ||
+        return (
+          a == "/doubleserve.js?adname=x" ||
           a == "https://pagead2.googlesyndication.com/omsdk/releases/live/omweb-v1.js" ||
-          a.startsWith("google", 12) ||
-          p.setAttribute.call(this, "src", a);
+          a.startsWith("google", 12)
+        ) || p.setAttribute.call(this, "src", a);
       }
     },
     onerror: { set: () => 0 },
